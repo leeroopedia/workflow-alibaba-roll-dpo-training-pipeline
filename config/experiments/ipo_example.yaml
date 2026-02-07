@@ -1,0 +1,24 @@
+# IPO (Identity Preference Optimization) Example Config
+# Overrides the default DPO config to use the IPO loss variant.
+
+model:
+  name_or_path: "Qwen/Qwen2.5-3B-Instruct"
+  dtype: "bf16"
+
+data:
+  train_files:
+    - "data/preference_data.json"
+  max_length: 512
+
+dpo:
+  beta: 0.1
+  ipo: true                                      # Use IPO squared loss
+  label_smoothing: 0.0
+
+training:
+  train_batch_size: 16
+  learning_rate: 1.0e-6
+  num_epochs: 3
+
+checkpoint:
+  output_dir: "./output/ipo_experiment"

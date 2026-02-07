@@ -1,0 +1,54 @@
+# DPO Training Pipeline - Default Configuration
+# ================================================
+# This config provides sensible defaults for DPO training.
+# Override any parameter via CLI: python scripts/train.py --config config/default.yaml --beta 0.2
+
+# --- Model ---
+model:
+  name_or_path: "Qwen/Qwen2.5-3B-Instruct"   # HuggingFace model ID or local path
+  dtype: "bf16"                                  # Model precision: bf16, fp16, fp32
+  trust_remote_code: true
+
+# --- Data ---
+data:
+  train_files:
+    - "data/preference_data.json"                # Path(s) to training data (JSON)
+  val_files: []                                  # Path(s) to validation data (optional)
+  chosen_key: "chosen"                           # JSON key for preferred responses
+  rejected_key: "rejected"                       # JSON key for rejected responses
+  prompt_key: "instruction"                      # JSON key for prompts
+  max_length: 512                                # Maximum sequence length (tokens)
+  num_workers: 4                                 # Data loading workers
+
+# --- DPO Loss ---
+dpo:
+  beta: 0.1                                      # KL constraint strength (0.1 - 0.5 typical)
+  ipo: false                                     # Use IPO variant (squared loss)
+  label_smoothing: 0.0                           # cDPO label smoothing (0 = standard DPO)
+
+# --- Training ---
+training:
+  train_batch_size: 16                           # Global batch size
+  val_batch_size: 32                             # Validation batch size
+  learning_rate: 1.0e-6                          # Learning rate (low for alignment)
+  weight_decay: 0.0                              # Weight decay
+  max_grad_norm: 1.0                             # Gradient clipping norm
+  num_epochs: 3                                  # Number of training epochs
+  max_steps: -1                                  # Max steps (-1 = use epochs)
+  warmup_steps: 20                               # LR warmup steps
+  lr_scheduler: "constant"                       # LR scheduler: constant, cosine, linear
+  gradient_accumulation_steps: 1                 # Gradient accumulation
+
+# --- Evaluation ---
+eval:
+  eval_steps: 100                                # Evaluate every N steps
+  logging_steps: 1                               # Log every N steps
+
+# --- Checkpointing ---
+checkpoint:
+  save_steps: 500                                # Save every N steps
+  output_dir: "./output"                         # Output directory
+  max_checkpoints: 3                             # Max checkpoints to keep
+
+# --- Misc ---
+seed: 42

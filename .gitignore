@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Training outputs
+output/
+checkpoints/
+logs/
+*.pt
+*.pth
+*.safetensors
+*.bin
+
+# Data files (large)
+data/*.json
+data/*.jsonl
+data/*.parquet
+
+# Wandb / Tensorboard
+wandb/
+runs/
+
+# Environment
+.env
